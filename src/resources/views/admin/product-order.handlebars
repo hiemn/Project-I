@@ -1,0 +1,62 @@
+<h1>Quản Lý Đơn Hàng</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã đơn</th>
+            <th>Tên người mua</th>
+            <th>Thanh toán</th>
+            <th>Phương thức</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each orders}}
+            <tr>
+                <td><strong>{{this.orderCode}}</strong></td>
+                <td>{{this.firstName}}</td>
+                <td>
+                    <form action="/admin/orders/update-payment/{{this._id}}" method="POST" style="display: inline;">
+                        <input type="hidden" name="isPaid" value="{{#if this.isPaid}}false{{else}}true{{/if}}">
+                        <button type="submit" style="background: none; border: none; padding: 0; color: inherit; cursor: pointer; text-decoration: underline; display: inline-block; width: 120px; text-align: left;">
+                            {{#if this.isPaid}}
+                                Đã thanh toán
+                            {{else}}
+                                Chưa thanh toán
+                            {{/if}}
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    {{#if (eq this.paymentMethod 'online_vnpay')}}VNPAY{{/if}}
+                    {{#if (eq this.paymentMethod 'online_bank')}}Chuyển khoản{{/if}}
+                    {{#if (eq this.paymentMethod 'cashOnDelivery')}}COD{{/if}}
+                </td>
+                <td>{{this.totalAmount}} VND</td>
+                <td>
+                    <form action="/admin/orders/update/{{this._id}}" method="POST">
+                        <select name="status" onchange="this.form.submit()">
+                            <option value="pending" {{#if (eq this.status 'pending')}}selected{{/if}}>Đang chờ</option>
+                            <option value="completed" {{#if (eq this.status 'completed')}}selected{{/if}}>Hoàn thành</option>
+                            <option value="canceled" {{#if (eq this.status 'canceled')}}selected{{/if}}>Hủy</option>
+                        </select>
+                    </form>
+                </td>
+                <td style="vertical-align: middle;">
+                    <div class="d-flex align-items-center justify-content-start">
+                        <a href="/admin/orders/{{this._id}}" class="btn btn-info btn-sm me-2 text-white">
+                            <i class="fas fa-eye"></i> Chi tiết
+                        </a>
+                        <form action="/admin/orders/{{this._id}}?_method=DELETE" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này không?')" class="m-0">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        {{/each}}
+    </tbody>
+</table>

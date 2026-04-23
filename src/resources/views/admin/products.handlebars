@@ -1,0 +1,82 @@
+<div class="container">
+    <h2 style="text-align: center;">Danh sách sản phẩm</h2>
+    <div class="create" style="text-align: center;">
+        <a href="/admin/products/create">
+            <button>
+                Thêm sản phẩm mới
+            </button>
+        </a>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hình ảnh</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Danh mục</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each products}}
+            <tr>
+                <td>
+                    {{#if image}}
+                        <img src="{{image}}" alt="{{name}}" width="50">
+                    {{/if}}
+                </td>
+                <td>{{name}}</td>
+                <td>{{price}}</td>
+                <td>{{category}}</td>
+                <td>
+                    <a href="/admin/products/{{_id}}/edit" class="btn btn-primary btn-sm">
+                        Sửa
+                    </a>
+                    <button onclick="confirmDelete('{{_id}}')" class="btn btn-danger btn-sm">
+                        Xóa
+                    </button>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    <div class="pagination">
+        {{#if hasPrevPage}}
+            <a href="/admin/products?page={{subtract currentPage 1}}">Trang trước</a>
+        {{/if}}
+        <span>Trang {{currentPage}} / {{totalPages}}</span>
+        {{#if hasNextPage}}
+            <a href="/admin/products?page={{add currentPage 1}}">Trang tiếp theo</a>
+        {{/if}}
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Xác nhận xóa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn xóa sản phẩm này?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger">Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmDelete(productId) {
+    const modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    const form = document.getElementById('deleteForm');
+    form.action = `/admin/products/${productId}`;
+    modal.show();
+}
+</script>

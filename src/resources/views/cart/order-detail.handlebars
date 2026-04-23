@@ -1,0 +1,34 @@
+<h1>Chi Tiết Đơn Hàng</h1>
+
+<div>
+    <h2>Thông Tin Người Mua</h2>
+    <p>Tên: {{order.firstName}}</p>
+    <p>Địa chỉ: {{order.address}}, {{order.city}}</p>
+    <p>Điện thoại: {{order.phone}}</p>
+    <p>Email: {{order.email}}</p>
+    <p>Ghi chú: {{order.note}}</p>
+    <p>Tổng tiền: {{order.totalAmount}}</p>
+    <p>Trạng thái: {{order.status}}</p>
+</div>
+
+<h2>Danh Sách Sản Phẩm</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Số lượng</th>
+            <th>Giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each order.items}}
+            <tr>
+                <td>{{this.product.name}}</td>
+                <td>{{this.quantity}}</td>
+                <td>{{this.product.price}}</td> <!-- Hoặc sử dụng định dạng giá nếu có -->
+            </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<a href="/cart" class="btn btn-secondary">Quay lại giỏ hàng</a>

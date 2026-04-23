@@ -1,0 +1,43 @@
+
+<h1>Giỏ hàng của bạn</h1>
+{{#if cart.length}}
+<form action="/cart/update" method="POST"> <!-- Form để cập nhật số lượng -->
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tên sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+                <th>Tổng tiền</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each cart}}
+                <tr>
+                    <td><a href="/product/{{this.product._id}}">{{this.product.name}}</a></td>
+                    <td>
+                        <input type="number" name="quantity[{{this._id}}]" value="{{this.quantity}}" min="1" class="form-control-sm" /> <!-- Input để thay đổi số lượng -->
+                    </td>
+                    <td>{{this.productPriceFormatted}}</td>
+                    <td>{{this.eachAmountFormatted}}</td>
+                    <td><a href="/cart/remove/{{this._id}}" class="btn btn-danger">Xóa</a></td>
+                </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    {{!-- <div class="cart-summary"> --}}
+        <div class="cart-summary">
+            <p class="total-amount">
+                <strong>Tổng cộng: {{totalAmount}}</strong>
+            </p>
+        </div>
+</form>
+    <div class="cart-actions cart-summary">
+        <button onclick="window.location.href='/checkout'" class="btn btn-success">Mua hàng</button>
+        <button onclick="window.location.href='/'" class="btn btn-secondary">Thoát</button>
+    </div>
+{{!-- </div> --}}
+{{else}}
+    <p>Giỏ hàng của bạn đang trống.</p>
+{{/if}}

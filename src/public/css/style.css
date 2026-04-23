@@ -1,0 +1,498 @@
+
+.p {
+    text-align: justify;
+    margin-bottom: 1rem;
+
+}
+/* styles.css */
+.custom-text {
+    text-align: justify;
+    font-family: 'Arial', sans-serif; /* Thay đổi font chữ */
+    line-height: 1.6; /* Khoảng cách giữa các dòng */
+    font-size: 1em; /* Kích thước chữ */
+    margin-bottom: 15px; /* Khoảng cách giữa các đoạn */
+}
+
+
+/* Custom styles */
+.navbar-brand {
+    font-weight: bold;
+    color: #28a745 !important;
+}
+
+.nav-link {
+    color: #333;
+}
+
+.nav-link:hover {
+    color: #cc3009;
+}
+
+/* Thêm khoảng cách giữa icon và text trong giỏ hàng */
+.fa-shopping-cart {
+    margin-right: 5px;
+}
+
+/* Carousel styles */
+.carousel-item {
+    height: 400px;
+}
+
+.carousel-item img {
+    object-fit: cover;
+    height: 100%;
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Card styles */
+.card {
+    transition: transform 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Section headings */
+section h2 {
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: #28a745;
+}
+
+/* Card image styles */
+.categories .card-img-top {
+    height: 250px;  /* Chiều cao cố định cho tất cả ảnh */
+    object-fit: cover;  /* Đảm bảo ảnh không bị méo */
+    width: 100%;
+}
+
+/* Card styles */
+.categories .card {
+    height: 100%;  /* Đảm bảo các card cùng chiều cao */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.categories .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hover effect */
+.categories .card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+}
+
+/* src/public/styles.css hoặc file CSS tương ứng */
+.container {
+    padding-left: 100px;  /* Thay đổi giá trị này để điều chỉnh khoảng cách bên trái */
+    padding-right: 100px; /* Thay đổi giá trị này để điều chỉnh khoảng cách bên phải */
+}
+/* src/public/styles.css hoặc file CSS tương ứng */
+
+/* src/public/styles.css */
+.card-img-top {
+    width: 100%; /* Đặt chiều rộng bằng 100% của thẻ cha */
+    height: 250px; /* Đặt chiều cao cố định */
+    object-fit: cover; /* Cắt ảnh để giữ tỷ lệ mà không bị biến dạng */
+}
+
+/* src/public/styles.css */
+.img-center {
+    display: block; /* Đặt hình ảnh thành block để có thể căn giữa */
+    margin-left: auto; /* Tự động căn trái */
+    margin-right: auto; /* Tự động căn phải */
+    max-width: 100%; /* Đặt chiều rộng tối đa */
+    height: auto; /* Để chiều cao tự động */
+}
+
+.img-caption {
+    font-size: 0.9em; /* Kích thước chữ nhỏ hơn */
+    font-style: italic; /* In nghiêng */
+    text-align: center; /* Căn giữa */
+    margin-top: 10px; /* Khoảng cách phía trên */
+}
+
+.header {
+    position: fixed; /* Cố định vị trí */
+    top: 0; /* Đặt ở trên cùng */
+    left: 0; /* Đặt ở bên trái */
+    width: 100%; /* Chiều rộng 100% */
+    z-index: 1000; /* Đảm bảo header nằm trên các phần tử khác */
+    box-shadow: 0 2px 5px rgba(172, 96, 96, 0.1); /* Đổ bóng cho header */
+}
+
+.bg {
+    background-color:rgb(226, 243, 221);
+}
+/* Body */
+.flex-fill {
+    padding-top: 40px;
+    flex: 1;
+}
+
+.footer {
+    position: relative; /* Hoặc fixed nếu bạn muốn footer luôn hiển thị */
+    bottom: 0; /* Đặt footer ở dưới cùng */
+    left: 0; /* Đặt ở bên trái */
+    width: 100%; /* Chiều rộng 100% */
+    padding: 10px; /* Padding cho footer */
+    text-align: center; /* Căn giữa nội dung trong footer */
+}
+/* Css cho the h2 o trong danh muc category */
+.cate {
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Hình ảnh sản phẩm */
+.product-page .product-image {
+    max-width: 100%; /* Giữ hình ảnh đáp ứng */
+    height: auto;
+    border-radius: 8px; /* Tạo góc bo tròn cho hình ảnh */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hiệu ứng đổ bóng */
+}
+
+/* Tiêu đề sản phẩm */
+.product-page .product-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Giá sản phẩm */
+.product-page .product-price {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Form thêm vào giỏ hàng */
+.product-page form .form-control {
+    text-align: center;
+    border-radius: 4px;
+}
+
+/* Khoảng cách giữa các phần */
+.product-page .social-icons a {
+    color: #333;
+    font-size: 1.2rem;
+    transition: color 0.3s;
+}
+
+.product-page .social-icons a:hover {
+    color: #007bff; /* Màu khi hover */
+}
+
+
+.cart-summary {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.cart-summary .total-amount {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.cart-summary .cart-actions button {
+    width: 100px;
+    padding: 10px;
+    font-size: 1rem;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.cart-summary .cart-actions button:hover {
+    opacity: 0.9;
+}
+
+.cart-summary .cart-actions .btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.cart-summary .cart-actions .btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.cart-summary .cart-actions .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.cart-summary .cart-actions .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* styles.css */
+.checkout-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.buyer-info, .order-info {
+    width: 48%;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+    /* text-align: center; */
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.btn-checkout {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-checkout:hover {
+    background-color: #0056b3;
+}
+.checkout-title{
+    text-align: center;
+}
+
+.payment-method {
+    margin-top: 20px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    margin-bottom: 10px; /* Khoảng cách giữa các tùy chọn */
+}
+
+.payment-option input[type="radio"] {
+    margin-right: 10px; /* Khoảng cách giữa radio button và label */
+}
+
+/* phân trang */
+/* styles.css */
+.pagination {
+    display: flex;
+    justify-content: center; /* Căn giữa phần phân trang */
+    align-items: center;
+    margin: 20px 0; /* Khoảng cách trên và dưới */
+}
+
+.pagination a {
+    margin: 0 10px; /* Khoảng cách giữa các liên kết */
+    padding: 10px 15px; /* Padding cho các liên kết */
+    background-color: #007bff; /* Màu nền */
+    color: white; /* Màu chữ */
+    text-decoration: none; /* Bỏ gạch chân */
+    border-radius: 5px; /* Bo góc */
+    transition: background-color 0.3s; /* Hiệu ứng chuyển màu */
+}
+
+.pagination a:hover {
+    background-color: #0056b3; /* Màu nền khi hover */
+}
+
+.pagination span {
+    margin: 0 10px; /* Khoảng cách giữa số trang và các liên kết */
+    font-weight: bold; /* Đậm số trang hiện tại */
+}
+
+/* styles.css */
+.related-products {
+    display: flex;
+    flex-direction: column; /* Sắp xếp theo chiều dọc */
+}
+
+.related-product {
+    margin-bottom: 15px; /* Khoảng cách giữa các sản phẩm gợi ý */
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.related-product img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Bố cục sản phẩm */
+.product-page .row {
+    margin-bottom: 20px;
+}
+
+.product-image {
+    max-width: 100%;
+    height: auto;
+}
+
+.product-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* Mô tả sản phẩm */
+.noi_dung {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Sản phẩm gợi ý */
+.related-products .related-product {
+    text-align: center;
+}
+
+.related-products .related-product img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.admin-buttons {
+    display: flex; /* Sử dụng flexbox để sắp xếp các nút nằm ngang */
+    justify-content: center; /* Căn giữa các nút */
+    margin: 50px 0;
+}
+
+.admin-button {
+    background: #4CAF50; /* Màu nền sáng hơn */
+    color: #ffffff; /* Màu chữ trắng */
+    padding: 15px 30px;
+    margin: 0 10px; /* Khoảng cách giữa các nút */
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+    font-size: 16px; /* Kích thước chữ lớn hơn */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Thêm bóng cho nút */
+}
+
+.admin-button:hover {
+    background: #45a049; /* Màu nền khi hover */
+}
+
+/* Định dạng cho bảng */
+.table {
+    width: 100%; /* Chiều rộng 100% */
+    border-collapse: collapse; /* Gộp các đường viền */
+    margin: 20px 0; /* Khoảng cách trên và dưới bảng */
+    font-size: 16px; /* Kích thước chữ */
+}
+
+/* Định dạng cho các ô trong bảng */
+.table th, .table td {
+    border: 1px solid #dddddd; /* Đường viền cho các ô */
+    text-align: left; /* Căn trái cho văn bản */
+    padding: 12px; /* Khoảng cách bên trong các ô */
+}
+
+/* Định dạng cho hàng tiêu đề */
+.table th {
+    background-color: #4CAF50; /* Màu nền cho hàng tiêu đề */
+    color: white; /* Màu chữ trắng */
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Định dạng cho hàng khi hover */
+.table tr:hover {
+    background-color: #f1f1f1; /* Màu nền khi hover */
+}
+
+/* Định dạng cho các nút trong bảng */
+.btn-info {
+    background-color: #3ed6ce; /* Màu nền cho nút */
+    color: white; /* Màu chữ trắng */
+    padding: 8px 12px; /* Khoảng cách bên trong nút */
+    text-decoration: none; /* Bỏ gạch chân */
+    border-radius: 4px; /* Bo tròn góc */
+    transition: background 0.3s; /* Hiệu ứng chuyển màu */
+}
+
+.btn-info:hover {
+    background-color: #00b300; /* Màu nền khi hover */
+}
+
+.payment-info {
+    text-align: center;
+}

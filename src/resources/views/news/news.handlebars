@@ -1,0 +1,21 @@
+<h1>Tin tức</h1>
+<div class="row">
+    {{#each articles}}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {{#if this.image}}
+            <img src="{{this.image}}" class="card-img-top" alt="{{this.title}}">
+            {{else}}
+            <img src="/images/default-news.jpg" class="card-img-top" alt="Default news image">
+            {{/if}}
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="/news/{{this._id}}">{{this.title}}</a>
+                </h5>
+                <p class="card-text">{{this.summary}}</p>
+                <a href="/news/{{this._id}}" class="btn btn-primary">Đọc thêm</a>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+</div>

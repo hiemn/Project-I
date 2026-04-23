@@ -1,0 +1,39 @@
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h3>Thanh toán qua tài khoản ngân hàng</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p class="mb-4">Vui lòng quét mã QR dưới đây để thực hiện thanh toán cho đơn hàng của bạn.</p>
+                    
+                    <div class="qr-code-wrapper mb-4" style="max-width: 300px; margin: 0 auto; border: 1px solid #ddd; padding: 10px; border-radius: 10px;">
+                        <img src="/img/qr/z7754321629119_6a20b990710e9bf36f8fbaf4ffb8b61d.jpg" alt="Mã QR Thanh Toán" class="img-fluid">
+                    </div>
+
+                    <div class="order-summary text-left mb-4 p-3 bg-light rounded">
+                        <h5>Thông tin chuyển khoản:</h5>
+                        <p><strong>Số tiền:</strong> <span class="text-danger" id="displayTotal">{{order.totalAmount}} VND</span></p>
+                        <p><strong>Nội dung:</strong> <span class="text-primary">Thanh toan don hang {{order.orderCode}}</span></p>
+                    </div>
+
+                    <div class="alert alert-info">
+                        Hệ thống sẽ xác nhận đơn hàng sau khi nhận được tiền. Quý khách vui lòng giữ lại ảnh chụp giao dịch.
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="/" class="btn btn-primary">Xác nhận đã chuyển khoản</a>
+                        <p class="mt-2 text-muted" style="font-size: 0.8em;">(Chúng tôi sẽ kiểm tra và cập nhật trạng thái đơn hàng của bạn sớm nhất)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Định dạng lại tiền tệ nếu cần
+    const totalAmount = {{order.totalAmount}};
+    document.getElementById('displayTotal').innerText = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(totalAmount);
+</script>

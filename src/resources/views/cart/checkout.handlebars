@@ -1,0 +1,97 @@
+<h1 class="checkout-title">Thông Tin Thanh Toán</h1>
+
+<div class="checkout-container">
+    <div class="buyer-info">
+        <h2>Thông Tin Người Mua</h2>
+        <form action="/checkout/submit" method="POST">
+            <div class="form-group">
+                <label for="first-name">Tên *</label>
+                <input type="text" id="first-name" name="firstName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Địa chỉ *</label>
+                <input type="text" id="address" name="address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="city">Tỉnh / Thành phố *</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Số điện thoại *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Địa chỉ email *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="note">Ghi chú</label>
+                <input type="text" id="note" name="note" placeholder="Ghi chú cho đơn hàng">
+            </div>
+        
+    </div>
+
+    <div class="order-info">
+        <h2>Đơn Hàng Của Bạn</h2>
+        {{#if cart.length}}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Giá</th>
+                        <th>Tổng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each cart}}
+                <tr>
+                    <td>{{this.product.name}}</td>
+                    <td>{{this.quantity}}</td>
+                    <td>{{this.productPriceFormatted}}</td>
+                    <td>{{this.eachAmountFormatted}}</td>
+                </tr>
+            {{/each}}
+                </tbody>
+            </table>
+            <p><strong>Tổng cộng: {{totalAmount}}</strong></p>
+            <div class="payment-method">
+                <div class="payment-option">
+                    <input type="radio" id="online_vnpay" name="paymentMethod" value="online_vnpay" required>
+                    <label for="online_vnpay">Thanh toán qua VNPAY</label>
+                </div>
+                <div style="font-size: 0.9em; color: #666; margin-left: 25px;">Thanh toán an toàn qua cổng VNPAY (Thẻ ATM, Visa, Master, QR-Pay).</div>
+
+                <div class="payment-option" style="margin-top: 10px;">
+                    <input type="radio" id="online_bank" name="paymentMethod" value="online_bank">
+                    <label for="online_bank">Chuyển khoản ngân hàng (QR Code)</label>
+                </div>
+                <div style="font-size: 0.9em; color: #666; margin-left: 25px;">Quét mã QR để chuyển khoản trực tiếp qua tài khoản ngân hàng.</div>
+
+                <div class="payment-option" style="margin-top: 10px;">
+                    <input type="radio" id="cashOnDelivery" name="paymentMethod" value="cashOnDelivery">
+                    <label for="cashOnDelivery">Thanh toán khi nhận hàng (COD)</label>
+                </div>
+                <div style="font-size: 0.9em; color: #666; margin-left: 25px;">Thanh toán bằng tiền mặt khi bạn nhận được hàng.</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-checkout">Xác Nhận Đặt Hàng</button>
+</form>
+            <div style="text-align: center;">
+            <a href="/cart" class="btn btn-secondary">Quay lại giỏ hàng</a>
+</div>
+            <p>Thông tin cá nhân của bạn sẽ được sử dụng để xử lý đơn hàng, tăng trải nghiệm sử dụng website, và cho các mục đích cụ thể khác đã được mô tả trong chính sách riêng tư của chúng tôi.</p>
+        {{else}}
+            <p>Giỏ hàng của bạn đang trống.</p>
+        {{/if}}
+    </div>
+</div>
+
+<div style="margin: 50px 50px;">
+    <h3 style="text-align: center;">Cảm ơn quý khách !!!</h3>
+</div>
+{{!-- <button type="submit" class="btn btn-primary btn-checkout">Xác Nhận Đặt Hàng</button> --}}

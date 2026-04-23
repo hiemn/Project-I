@@ -1,0 +1,85 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="/">
+            <i class="fas fa-leaf me-2"></i>Huster Plant Shop
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- Left Side Menu -->
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Trang chủ</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="careDropdown" role="button" data-bs-toggle="dropdown">
+                        Cách chăm sóc
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/cay-van-phong">Cây văn phòng</a></li>
+                        <li><a class="dropdown-item" href="/cay-thuy-sinh">Cây thủy sinh</a></li>
+                        <li><a class="dropdown-item" href="/cay-sen-da">Cây sen đá</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="policyDropdown" role="button" data-bs-toggle="dropdown">
+                        Chính sách
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/chinh-sach-bao-hanh">Bảo hành</a></li>
+                        <li><a class="dropdown-item" href="/chinh-sach-doi-tra">Đổi trả</a></li>
+                        <li><a class="dropdown-item" href="/chinh-sach-giao-hang">Giao hàng</a></li>
+                        <li><a class="dropdown-item" href="/chinh-sach-bao-mat">Bảo mật</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/gioi-thieu">Giới thiệu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/news">Tin tức</a>
+                </li>
+            </ul>
+            
+            <!-- Right Side Menu (User & Cart) -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item me-3">
+                    <a class="nav-link position-relative" href="/cart">
+                        <i class="fas fa-shopping-cart fs-5"></i>
+                        <span class="ms-1">Giỏ hàng</span>
+                    </a>
+                </li>
+            
+                {{#if user}}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle btn btn-outline-success px-3" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i> {{user.username}}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="userDropdown">
+                            {{#if (eq user.role 'admin')}}
+                                <li>
+                                    <a class="dropdown-item fw-bold text-primary" href="/admin/manage">
+                                        <i class="fas fa-user-shield me-2"></i>Trang Quản Trị
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                            {{/if}}
+                            <li><a class="dropdown-item" href="/profile"><i class="fas fa-id-card me-2"></i>Cá nhân</a></li>
+                            <li><a class="dropdown-item" href="/order/history"><i class="fas fa-history me-2"></i>Đơn hàng của tôi</a></li>
+                            <li><a class="dropdown-item text-danger" href="/auth/logout"><i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                {{else}}
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary me-2" href="/auth/login">Đăng nhập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary" href="/auth/register">Đăng ký</a>
+                    </li>
+                {{/if}}
+            </ul>
+        </div>
+    </div>
+</nav>

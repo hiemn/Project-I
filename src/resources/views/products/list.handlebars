@@ -1,0 +1,23 @@
+<div class="container">
+    <h1>Danh sách cây cảnh</h1>
+    
+    <div class="row">
+        {{#each products}}
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                {{#if this.image}}
+                <img src="{{this.image}}" class="card-img-top" alt="{{this.name}}">
+                {{else}}
+                <img src="/images/default-product.jpg" class="card-img-top" alt="Default product image">
+                {{/if}}
+                <div class="card-body">
+                    <h5 class="card-title">{{this.name}}</h5>
+                    <p class="card-text">Giá: {{this.price}} VNĐ</p>
+                    <a href="/products/{{this._id}}" class="btn btn-primary">Chi tiết</a>
+                </div>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</div>
+            

@@ -1,0 +1,47 @@
+{{!-- <h2>{{categoryName}}</h2> --}}
+{{#if (eq categoryName 'cay-de-ban')}}
+    <h2 class="cate">CÂY CẢNH ĐỂ BÀN</h2>
+{{else if (eq categoryName 'cay-noi-that')}}
+    <h2 class="cate">CÂY CẢNH NỘI THẤT</h2>
+{{else if (eq categoryName 'cay-phong-thuy')}}
+    <h2 class="cate">CÂY CẢNH PHONG THỦY</h2>
+{{else if (eq categoryName 'cay-thuy-sinh')}}
+    <h2 class="cate">CÂY CẢNH THỦY SINH</h2>
+{{else if (eq categoryName 'cay-sen-da')}}
+    <h2 class="cate">CÂY CẢNH SEN ĐÁ</h2>
+{{else if (eq categoryName 'phu-kien')}}
+    <h2 class="cate">PHỤ KIỆN</h2>
+{{else}}
+    <h2 class="cate">KHÁC</h2>
+{{/if}}
+
+<div class="row">
+    {{#each products}}
+    {{#if (eq this.category ../categoryName)}}  <!-- Kiểm tra category -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            {{#if this.image}}
+            <img src="{{this.image}}" class="card-img-top" alt="{{this.name}}">
+            {{else}}
+            <img src="/images/default-product.jpg" class="card-img-top" alt="Default product image">
+            {{/if}}
+            <div class="card-body">
+                <h5 class="card-title">{{this.name}}</h5>
+                <p class="card-text">Giá: {{this.price}} VNĐ</p>
+                <a href="/products/{{this._id}}" class="btn btn-primary">Chi tiết</a>
+            </div>
+        </div>
+    </div>
+    {{/if}}  <!-- Kết thúc kiểm tra category -->
+    {{/each}}
+</div>
+{{!-- Phân trang  --}}
+<div class="pagination">
+    {{#if hasPrevPage}}
+        <a href="/products/category/{{categoryName}}?page={{subtract currentPage 1}}">Trang trước</a>
+    {{/if}}
+    <span>Trang {{currentPage}} / {{totalPages}}</span>
+    {{#if hasNextPage}}
+        <a href="/products/category/{{categoryName}}?page={{add currentPage 1}}">Trang tiếp theo</a>
+    {{/if}}
+</div>

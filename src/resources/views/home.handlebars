@@ -1,0 +1,138 @@
+<!-- Slider/Banner -->
+<div id="homeSlider" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="/img/sliders/slider1.jpg" class="d-block w-100" alt="Banner 1">
+            <div class="carousel-caption">
+                <h2>Chào mừng đến với Huster Plant Shop</h2>
+                <p>Khám phá thế giới cây cảnh tuyệt đẹp</p>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <img src="/img/sliders/slider2.png" class="d-block w-100" alt="Banner 2">
+            <div class="carousel-caption">
+                <h2>Sản phẩm chất lượng</h2>
+                <p>Đa dạng chủng loại, giá cả hợp lý</p>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Danh mục sản phẩm -->
+<section class="categories mb-5">
+    <h2 class="text-center mb-4">Danh mục sản phẩm</h2>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/cay-de-ban.jpg" class="card-img-top" alt="Cây để bàn">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cây để bàn</h5>
+                    <a href="./products/category/cay-de-ban" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/cay-noi-that.png" class="card-img-top" alt="Cây nội thất">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cây nội thất</h5>
+                    <a href="./products/category/cay-noi-that" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/cay-phong-thuy.jpg" class="card-img-top" alt="Cây phong thủy">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cây phong thủy</h5>
+                    <a href="./products/category/cay-phong-thuy" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/cay-sen-da.jpg" class="card-img-top" alt="Cây nội thất">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cây cảnh sen đá</h5>
+                    <a href="./products/category/cay-sen-da" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/cay-thuy-sinh.jpg" class="card-img-top" alt="Cây nội thất">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Cây cảnh thủy sinh</h5>
+                    <a href="./products/category/cay-thuy-sinh" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/img/img_main/phu-kien.jpg" class="card-img-top" alt="Cây nội thất">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Phụ kiện</h5>
+                    <a href="./products/category/phu-kien" class="btn btn-primary">Xem thêm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sản phẩm nổi bật -->
+<section class="featured-products mb-5">
+    <h2 class="text-center mb-4">Sản phẩm nổi bật</h2>
+    <div class="row">
+        {{#each products}}
+        {{#if this.isFeatured}}  <!-- Chỉ hiển thị nếu isFeatured là true -->
+        <div class="col-md-3 mb-3">
+            <div class="card product-card">
+                <img src="{{this.image}}" class="card-img-top" alt="{{this.name}}">
+                <div class="card-body">
+                    <h5 class="card-title">{{this.name}}</h5>
+                    <p class="card-text text-danger fw-bold">{{this.price}}đ</p>
+                    <div class="d-grid">
+                        <a href="/products/{{this._id}}" class="btn btn-primary">Chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{/if}}  <!-- Kết thúc điều kiện -->
+        {{/each}}
+    </div>
+</section>
+
+<!-- Phần Tin tức -->
+<section class="news-section mb-5">
+    <h2 class="text-center mb-4">Tin tức</h2>
+    <div class="row">
+        {{#each articles}}
+        {{#if @first}} <!-- Chỉ hiển thị 3 bài đầu tiên -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                {{#if this.image}}
+                <img src="{{this.image}}" class="card-img-top" alt="{{this.title}}">
+                {{else}}
+                <img src="/images/default-news.jpg" class="card-img-top" alt="Default news image">
+                {{/if}}
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <a href="/news/{{this._id}}">{{this.title}}</a>
+                    </h5>
+                    <p class="card-text">{{this.summary}}</p>
+                </div>
+            </div>
+        </div>
+        {{/if}}
+        {{/each}}
+    </div>
+    <div class="text-center">
+        <a href="/news" class="btn btn-primary">Xem thêm</a>
+    </div>
+</section>

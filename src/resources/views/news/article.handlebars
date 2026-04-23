@@ -1,0 +1,14 @@
+<div class="container">
+    <h1>{{article.title}}</h1>
+    {{#if article.image}}
+    <img src="{{article.image}}" class="img-fluid img-center" alt="{{article.title}}">
+    {{else}}
+    <img src="/images/default-news.jpg" class="img-fluid img-center" alt="Default news image">
+    {{/if}}
+    
+    <div class="content">
+        <p>{{{article.content}}}</p> <!-- Nội dung chi tiết bài viết -->
+    </div>
+
+    <a href="/news" class="btn btn-secondary">Quay lại</a>
+</div>

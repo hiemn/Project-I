@@ -1,0 +1,27 @@
+<div class="container mt-5 mb-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            {{#if message}}
+                <div class="card border-success">
+                    <div class="card-body">
+                        <h1 class="text-success mb-4">Thành công!</h1>
+                        <p class="lead">{{message}}</p>
+                        <hr>
+                        <p>Đơn hàng của bạn đã được xác nhận. Chúng tôi sẽ sớm giao hàng đến bạn.</p>
+                        <a href="/" class="btn btn-success mt-3">Quay lại trang chủ</a>
+                    </div>
+                </div>
+            {{else}}
+                <div class="card border-danger">
+                    <div class="card-body">
+                        <h1 class="text-danger mb-4">Thất bại!</h1>
+                        <p class="lead">{{error}}</p>
+                        <hr>
+                        <p>Có lỗi xảy ra trong quá trình thanh toán. Vui lòng thử lại sau hoặc liên hệ hỗ trợ.</p>
+                        <a href="/cart" class="btn btn-primary mt-3">Quay lại giỏ hàng</a>
+                    </div>
+                </div>
+            {{/if}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="container mt-5 mb-5">
+    <h1 class="mb-4">Lịch sử mua hàng</h1>
+
+    {{#if orders.length}}
+        <div class="table-responsive">
+            <table class="table table-hover border">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã đơn hàng</th>
+                        <th>Ngày đặt</th>
+                        <th>Sản phẩm</th>
+                        <th>Tổng tiền</th>
+                        <th>Thanh toán</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each orders}}
+                        <tr>
+                            <td><strong>{{this.orderCode}}</strong></td>
+                            <td>{{formatDate this.createdAt}}</td>
+                            <td>
+                                <ul class="list-unstyled mb-0">
+                                    {{#each this.items}}
+                                        <li style="font-size: 0.9em;">- {{this.product.name}} x {{this.quantity}}</li>
+                                    {{/each}}
+                                </ul>
+                            </td>
+                            <td>{{this.totalAmount}} VND</td>
+                            <td>
+                                {{#if this.isPaid}}
+                                    <span class="text-success">✔ Đã thanh toán</span>
+                                {{else}}
+                                    <span class="text-danger">✘ Chưa thanh toán</span>
+                                    <br>
+                                    <small>({{this.paymentMethod}})</small>
+                                {{/if}}
+                            </td>
+                            <td>
+                                {{#if (eq this.status 'pending')}}
+                                    <span class="badge bg-warning text-dark">Đang chờ xử lý</span>
+                                {{/if}}
+                                {{#if (eq this.status 'completed')}}
+                                    <span class="badge bg-success">Hoàn thành</span>
+                                {{/if}}
+                                {{#if (eq this.status 'canceled')}}
+                                    <span class="badge bg-danger">Đã hủy</span>
+                                {{/if}}
+                            </td>
+                        </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+    {{else}}
+        <div class="text-center p-5 border rounded bg-light">
+            <p class="lead">Bạn chưa có đơn hàng nào.</p>
+            <a href="/" class="btn btn-primary">Mua sắm ngay</a>
+        </div>
+    {{/if}}
+</div>
+
+<style>
+    .table th { vertical-align: middle; }
+    .table td { vertical-align: middle; }
+    .badge { padding: 8px 12px; }
+</style>
